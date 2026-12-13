@@ -124,6 +124,20 @@ const MailDockIcon = () => (
   </svg>
 );
 
+const PhotosDockIcon = () => (
+  <svg viewBox="0 0 64 64" className="h-full w-full">
+    <rect width="64" height="64" rx="14" fill="#ffffff" />
+    <ellipse cx="32" cy="18" rx="6.5" ry="11" fill="#fb923c" opacity="0.9" />
+    <ellipse cx="42" cy="22" rx="6.5" ry="11" transform="rotate(45 42 22)" fill="#facc15" opacity="0.9" />
+    <ellipse cx="46" cy="32" rx="6.5" ry="11" transform="rotate(90 46 32)" fill="#4ade80" opacity="0.9" />
+    <ellipse cx="42" cy="42" rx="6.5" ry="11" transform="rotate(135 42 42)" fill="#2dd4bf" opacity="0.9" />
+    <ellipse cx="32" cy="46" rx="6.5" ry="11" fill="#38bdf8" opacity="0.9" />
+    <ellipse cx="22" cy="42" rx="6.5" ry="11" transform="rotate(45 22 42)" fill="#818cf8" opacity="0.9" />
+    <ellipse cx="18" cy="32" rx="6.5" ry="11" transform="rotate(90 18 32)" fill="#c084fc" opacity="0.9" />
+    <ellipse cx="22" cy="22" rx="6.5" ry="11" transform="rotate(135 22 22)" fill="#fb7185" opacity="0.9" />
+  </svg>
+);
+
 const LeetCodeDockIcon = () => (
   <svg viewBox="0 0 64 64" className="h-full w-full">
     <defs>
@@ -163,6 +177,7 @@ const LeetCodeDockIcon = () => (
 const DOCK_ITEMS: DockItem[] = [
   { id: 'finder', label: 'Finder (Projects)', icon: <FinderDockIcon /> },
   { id: 'safari', label: 'Safari (Demos)', icon: <SafariDockIcon /> },
+  { id: 'gallery', label: 'Photos', icon: <PhotosDockIcon /> },
   { id: 'photos', label: 'Photo Booth', icon: <PhotoBoothDockIcon /> },
   { id: 'notes', label: 'Notes (About Me)', icon: <NotesDockIcon /> },
   { id: 'terminal', label: 'Terminal', icon: <TerminalDockIcon /> },

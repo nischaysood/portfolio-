@@ -9,6 +9,7 @@ import { FinderApp } from './components/apps/FinderApp';
 import { LeetCodeApp } from './components/apps/LeetCodeApp';
 import { NotesApp } from './components/apps/NotesApp';
 import { PhotoBoothApp } from './components/apps/PhotoBoothApp';
+import { PhotosApp } from './components/apps/PhotosApp';
 import { ResumeApp } from './components/apps/ResumeApp';
 import { SafariApp } from './components/apps/SafariApp';
 import { TerminalApp } from './components/apps/TerminalApp';
@@ -67,6 +68,10 @@ export function App() {
 
       <WindowWrapper id="photos">
         <PhotoBoothApp />
+      </WindowWrapper>
+
+      <WindowWrapper id="gallery">
+        <PhotosApp />
       </WindowWrapper>
 
       <WindowWrapper id="leetcode">

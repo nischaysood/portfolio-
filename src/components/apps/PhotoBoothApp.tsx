@@ -8,7 +8,6 @@ import {
   Video,
   VideoOff,
 } from 'lucide-react';
-import { PORTFOLIO_CONFIG } from '../../data/portfolio';
 
 interface FilterPreset {
   id: string;
@@ -32,16 +31,7 @@ interface CapturedShot {
   dataUrl: string;
   filterLabel: string;
   timestamp: string;
-  gradient?: string;
 }
-
-const INITIAL_SHOTS: CapturedShot[] = PORTFOLIO_CONFIG.photos.map((p) => ({
-  id: p.id,
-  dataUrl: p.imageUrl || '',
-  filterLabel: p.title,
-  timestamp: p.caption,
-  gradient: p.gradient,
-}));
 
 export const PhotoBoothApp: React.FC = () => {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -53,9 +43,8 @@ export const PhotoBoothApp: React.FC = () => {
   const [showEffects, setShowEffects] = useState(false);
   const [countdown, setCountdown] = useState<number | null>(null);
   const [flashing, setFlashing] = useState(false);
-  const [shots, setShots] = useState<CapturedShot[]>(INITIAL_SHOTS);
+  const [shots, setShots] = useState<CapturedShot[]>([]);
   const [selectedShot, setSelectedShot] = useState<CapturedShot | null>(null);
-  const [brokenImages, setBrokenImages] = useState<Record<string, boolean>>({});
 
   const startCamera = async () => {
     try {
@@ -164,28 +153,11 @@ export const PhotoBoothApp: React.FC = () => {
       {/* Main Viewfinder */}
       <div className="relative flex flex-1 items-center justify-center overflow-hidden bg-black">
         {selectedShot ? (
-          !selectedShot.dataUrl || brokenImages[selectedShot.id] ? (
-            <div
-              className={`flex h-full w-full flex-col items-center justify-center bg-gradient-to-br ${
-                selectedShot.gradient || 'from-sky-500 to-indigo-600'
-              } p-6 text-center text-white`}
-            >
-              <Camera className="h-10 w-10 opacity-90" />
-              <span className="mt-2 text-sm font-semibold">{selectedShot.filterLabel}</span>
-              <span className="mt-1 text-xs opacity-80">
-                Add {selectedShot.dataUrl.replace('/', 'public/')}
-              </span>
-            </div>
-          ) : (
-            <img
-              src={selectedShot.dataUrl}
-              alt={selectedShot.filterLabel}
-              onError={() =>
-                setBrokenImages((prev) => ({ ...prev, [selectedShot.id]: true }))
-              }
-              className="h-full w-full object-contain"
-            />
-          )
+          <img
+            src={selectedShot.dataUrl}
+            alt={`Captured with ${selectedShot.filterLabel}`}
+            className="h-full w-full object-contain"
+          />
         ) : cameraState === 'active' ? (
           <video
             ref={videoRef}
@@ -320,24 +292,11 @@ export const PhotoBoothApp: React.FC = () => {
                   : 'border-white/15 opacity-85 hover:opacity-100'
               }`}
             >
-              {!shot.dataUrl || brokenImages[shot.id] ? (
-                <div
-                  className={`flex h-full w-full items-center justify-center bg-gradient-to-br ${
-                    shot.gradient || 'from-sky-500 to-indigo-600'
-                  } px-1 text-center text-[9px] font-medium text-white`}
-                >
-                  {shot.filterLabel}
-                </div>
-              ) : (
-                <img
-                  src={shot.dataUrl}
-                  alt={shot.filterLabel}
-                  onError={() =>
-                    setBrokenImages((prev) => ({ ...prev, [shot.id]: true }))
-                  }
-                  className="h-full w-full object-cover"
-                />
-              )}
+              <img
+                src={shot.dataUrl}
+                alt={shot.filterLabel}
+                className="h-full w-full object-cover"
+              />
             </button>
           ))}
         </div>

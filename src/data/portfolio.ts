@@ -4,6 +4,7 @@ export type AppId =
   | 'terminal'
   | 'notes'
   | 'photos'
+  | 'gallery'
   | 'leetcode'
   | 'contact'
   | 'resume';

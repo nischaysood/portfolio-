@@ -14,6 +14,7 @@ const VALID_APPS: AppId[] = [
   'safari',
   'terminal',
   'photos',
+  'gallery',
   'leetcode',
   'contact',
   'resume',

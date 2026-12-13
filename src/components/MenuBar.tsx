@@ -13,6 +13,7 @@ const APP_DISPLAY_NAMES: Record<AppId, string> = {
   terminal: 'Terminal',
   safari: 'Safari',
   photos: 'Photo Booth',
+  gallery: 'Photos',
   leetcode: 'LeetCode',
   contact: 'Mail',
   resume: 'Preview',

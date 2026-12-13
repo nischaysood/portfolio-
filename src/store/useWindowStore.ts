@@ -90,6 +90,16 @@ const INITIAL_WINDOWS: Record<AppId, WindowState> = {
     position: { x: 190, y: 84 },
     size: { width: 780, height: 510 },
   },
+  gallery: {
+    id: 'gallery',
+    title: 'Photos',
+    isOpen: false,
+    isMinimized: false,
+    isMaximized: false,
+    zIndex: 10,
+    position: { x: 165, y: 76 },
+    size: { width: 760, height: 520 },
+  },
   leetcode: {
     id: 'leetcode',
     title: 'LeetCode — Profile',
